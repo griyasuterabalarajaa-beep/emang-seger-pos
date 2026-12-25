@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-hSguDDEViMnnlvHCQ+ibZtT+x5swkimh5VjcMejKndg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-cy2XY2AboUdrORnbkmC42ExlLIFMWBSBrZkoDlrzesw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009C9A">
@@ -452,7 +452,7 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.11 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.12 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -521,7 +521,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 0.11 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 0.12 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -782,9 +782,11 @@ var Printer = (function () {
   var KUNCI = 'emangseger_sesi', token = null, saya = null, halaman = 'hal-tunggu', pengguna = [], saring = '', dipilih = null, jeda;
   function el(id) { return document.getElementById(id); }
   function semua(s, fn) { Array.prototype.forEach.call(document.querySelectorAll(s), fn); }
-  // Token hilang saat tab ditutup. Kalau browser menolak penyimpanan, token tetap ada di memori.
-  function simpan(t) { token = t; try { t ? sessionStorage.setItem(KUNCI, t) : sessionStorage.removeItem(KUNCI); } catch (e) {} }
-  try { token = sessionStorage.getItem(KUNCI); } catch (e) {}
+  // Kalau browser menolak penyimpanan, token tetap ada di memori.
+  // Di PWA login tetap ada setelah aplikasi ditutup, sampai Keluar atau masa berlaku sesi di server habis. Yang disimpan hanya token, bukan password.
+  function laciSesi() { return window.EMANG_PWA ? localStorage : sessionStorage; }
+  function simpan(t) { token = t; try { t ? laciSesi().setItem(KUNCI, t) : laciSesi().removeItem(KUNCI); } catch (e) {} }
+  try { token = laciSesi().getItem(KUNCI); } catch (e) {}
 
   /* ---------- Server ---------- */
   function panggil(aksi, data) {

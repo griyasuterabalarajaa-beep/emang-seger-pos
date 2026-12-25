@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-ZvJ+jaAQRSKnz03boInxbfdwr/Ket+Bz4F7wJ2LkVUc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BdoyuBcU28P6BdBnInK+Of0WzmiwoWhx3tE4ZIHp6Lg=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-dWzbC45YOt0rKXpS+IDB0vk7JiBgVdl3tT4er0Q4rEs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009C9A">
@@ -221,14 +221,14 @@
 (function () {
   'use strict';
   if (window.top !== window.self) { document.documentElement.hidden = true; throw new Error('Aplikasi tidak boleh dibuka di dalam bingkai.'); }
-  var SERVER = 'https://script.google.com/macros/s/AKfycbxX0OnyULQw-chnPbU1Ae3jGO1BM1ZRTqkITtyF2sHFCZ6d_NbqyJ6jsVA0v0GtjKS9Pg/exec', BATAS_MS = 60000;
+  var SERVER = 'https://script.google.com/macros/s/AKfycbxTuR1JtQPXkVDRdRgIRjnN7-fIWvhvYde6L2QclkNr8VONAO3J6ODSH3Zz_cgQsFOs_g/exec', BATAS_MS = 60000;
   function api(aksi, data, ya, tidak) {
     var henti = new AbortController(), jam = setTimeout(function () { henti.abort(); }, BATAS_MS);
     // text/plain supaya tidak ada permintaan pendahuluan yang tidak didukung Apps Script. Akun Google di HP tidak ikut dikirim.
     fetch(SERVER, { method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ aksi: aksi, data: data }), signal: henti.signal })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(function () { clearTimeout(jam); }).then(ya, tidak);
   }
-  window.EMANG_PWA = true;
+  window.EMANG_PWA = true; window.EMANG_RUANG = '_' + 'jual';
   window.google = { script: {
     run: { withSuccessHandler: function (ya) { return { withFailureHandler: function (tidak) { return { api: function (a, d) { api(a, d, ya, tidak); } }; } }; } },
     history: {
@@ -448,7 +448,7 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.13 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 1.0</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -517,7 +517,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 0.13 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 1.0<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -775,7 +775,8 @@ var Printer = (function () {
 <script>
 (function () {
   'use strict';
-  var KUNCI = 'emangseger_sesi', token = null, saya = null, halaman = 'hal-tunggu', pengguna = [], saring = '', dipilih = null, jeda;
+  // RUANG memisahkan simpanan versi jualan dan versi uji, karena keduanya di alamat situs yang sama.
+  var RUANG = window.EMANG_RUANG || '', KUNCI = 'emangseger_sesi' + RUANG, token = null, saya = null, halaman = 'hal-tunggu', pengguna = [], saring = '', dipilih = null, jeda;
   function el(id) { return document.getElementById(id); }
   function semua(s, fn) { Array.prototype.forEach.call(document.querySelectorAll(s), fn); }
   // Kalau browser menolak penyimpanan, token tetap ada di memori.
@@ -1145,7 +1146,7 @@ var Printer = (function () {
   el('cari-menu').addEventListener('input', gambarKasir);
 
   /* ---------- Pembayaran ---------- */
-  var BAYAR = ['hal-bayar', 'hal-tunai', 'hal-qris', 'hal-buat-bill'], SIMPAN_GANTUNG = 'emangseger_gantung', gantung = null, terakhir = null, qris = null;
+  var BAYAR = ['hal-bayar', 'hal-tunai', 'hal-qris', 'hal-buat-bill'], SIMPAN_GANTUNG = 'emangseger_gantung' + RUANG, gantung = null, terakhir = null, qris = null;
   try { gantung = JSON.parse(localStorage.getItem(SIMPAN_GANTUNG)); } catch (e) {}
   function baris(kiri, kanan, dl) {
     var x = buat(dl ? 'div' : 'li'); x.appendChild(buat(dl ? 'dt' : 'span', '', kiri)); x.appendChild(buat(dl ? 'dd' : 'b', '', kanan)); return x;

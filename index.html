@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-z9IlFqqRu59uNsEUMhctGsabKKnyAxYlYArLggW+kx4=' 'sha256-29ywUC6/JBDzswDOnZNWhQEPYJ2Ww2KUv6/AZXoANd4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-rKxxSK0kj0xoYfawaLgLgPwEH/0ZN7PteTE3n7jyDwk=' 'sha256-cfXIhBK2Pnq7a/XH9nkzMHn5IiPdKXpidIXTfAmWmyE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009C9A">
@@ -162,6 +162,8 @@
 
   /* Struk */
   .kertas { width: min(100%, 300px); min-height: 200px; margin: 0 auto 20px; padding: 14px 12px; background: #FFF; box-shadow: 0 1px 3px rgba(23,58,58,.2), 0 8px 24px rgba(23,58,58,.12); text-align: center; } .kertas img { display: block; width: 100%; }
+  .tumpuk { display: grid; gap: 12px; } a.tombol { text-decoration: none; }
+  .langkah { margin: 0; padding-left: 24px; } .langkah li { margin-bottom: 8px; }
   #aksi-cetak > .tombol { margin-bottom: 12px; } #aksi-cetak a.tombol { text-decoration: none; }
   #lembar-cetak { display: none; }
   @media print {
@@ -446,10 +448,11 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-profil"><svg class="ikon"><use href="#i-toko"/></svg><span><b>Profil Usaha</b><small>Nama, alamat, telepon</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-menu"><svg class="ikon"><use href="#i-menu"/></svg><span><b>Kelola Menu</b><small>Kategori &amp; Produk</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-struk"><svg class="ikon"><use href="#i-struk"/></svg><span><b>Pengaturan Struk</b><small>Pesan di bawah struk</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-printer"><svg class="ikon"><use href="#i-printer"/></svg><span><b>Pengaturan Printer</b><small>Sambungkan, test print</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.9 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.10 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -469,6 +472,18 @@
       <button class="tombol">Simpan</button>
     </form>
     <button type="button" class="tombol kedua" id="contoh-struk" style="margin-top:12px">Lihat Contoh Struk</button></div></section>
+
+  <section class="halaman" id="hal-printer" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Pengaturan Printer</h1></div>
+    <div class="kartu baris-menu"><svg class="ikon"><use href="#i-printer"/></svg><span><b id="nama-printer"></b><small id="ket-printer"></small></span><span class="lencana" id="lencana-printer" style="flex:none"></span></div>
+    <p class="galat" id="galat-printer" role="alert" style="margin-top:14px"></p>
+    <div class="tumpuk" style="margin-top:16px">
+      <button type="button" class="tombol" id="tes-printer" hidden><svg class="ikon"><use href="#i-printer"/></svg>Test Print</button>
+      <button type="button" class="tombol" id="sambung-printer" hidden><span id="label-sambung"></span></button>
+      <a class="tombol kedua" id="tes-rawbt" target="_top" hidden>Test Print lewat RawBT</a>
+      <button type="button" class="tombol" id="tes-bagikan" hidden><svg class="ikon"><use href="#i-printer"/></svg>Test Print</button></div>
+    <div id="langkah-printer" hidden><h2 class="judul-bagian">Cara menyambungkan</h2>
+      <ol class="langkah"><li>Nyalakan printer.</li><li>Buka pengaturan Bluetooth HP, lalu sandingkan printernya. PIN biasanya 0000 atau 1234.</li><li>Kembali ke sini, tekan Sambungkan Printer, lalu pilih printernya.</li><li>Tekan Test Print.</li></ol></div>
+    <p class="petunjuk" id="langkah-iphone" style="margin-top:14px" hidden>Tekan Test Print, lalu pilih aplikasi printer di menu Bagikan.</p></div></section>
 
   <section class="halaman" id="hal-menu" data-induk="hal-lainnya" hidden><div class="isi">
     <div class="kepala"><h1>Kelola Menu</h1><button type="button" class="tombol-bulat" id="tambah-produk" aria-label="Tambah menu"><svg class="ikon"><use href="#i-tambah"/></svg></button></div>
@@ -505,7 +520,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 0.9 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 0.10 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -631,12 +646,15 @@ var Struk = (function () {
     garis();
     s.info.forEach(function (b) { duaKolom(b[0], b[1], 21); });
     garis();
+    // Lembar test print tidak punya total.
+    if (s.total !== undefined) {
     s.item.forEach(function (i) { tengahKiri(i.nama); duaKolom(i.qty + ' x ' + angka(i.harga), angka(i.subtotal), 22); y += 4; });
     function tengahKiri(teks) { pecah(teks, huruf(22, 700), LEBAR - TEPI * 2).forEach(function (b) { y += 27; tulis(b, TEPI, 'left', huruf(22, 700), y - 7); }); }
     garis();
     s.bawah.forEach(function (b) { duaKolom(b[0], b[1], 22); });
     duaKolom('TOTAL', 'Rp ' + angka(s.total), 31, 900);
     if (s.bayar.length) { garis(); s.bayar.forEach(function (b) { duaKolom(b[0], b[1], 22); }); }
+    }
     y += 14;
     var kotak = y, tinggiLabel = 46; y += tinggiLabel + 6;
     ukur.font = huruf(27, 900); var lebarLabel = ukur.measureText(s.label).width + 44;
@@ -698,14 +716,16 @@ var Printer = (function () {
       return navigator.serial.getPorts().then(function (p) { return Promise.all(p.map(function (x) { return x !== baru && x.forget ? x.forget() : null; })); }).then(function () { return baru; });
     });
   }
+  /** Tanpa bait hanya mencoba menyambung. Galatnya diberi tanda tahap: sibuk, sambung, atau kirim. */
   function cetak(port, bait) {
-    if (sibuk) return Promise.reject(new Error('sibuk'));
-    sibuk = true; var tulis = null;
+    if (sibuk) return Promise.reject(Object.assign(new Error('sibuk'), { tahap: 'sibuk' }));
+    sibuk = true; var tulis = null, tahap = 'sambung';
     return batas(port.open({ baudRate: 9600 }), 15000).then(function () {
+      tahap = 'kirim'; if (!bait) return;
       tulis = port.writable.getWriter(); var urut = Promise.resolve();
       for (var i = 0; i < bait.length; i += 1024) (function (potong) { urut = urut.then(function () { return batas(tulis.write(potong), 15000); }); })(bait.slice(i, i + 1024));
       return urut;
-    }).then(function () { return jeda(1500); }).finally(function () {
+    }).then(function () { return bait && jeda(1500); }).catch(function (e) { throw Object.assign(new Error(e.message), { name: e.name, tahap: tahap }); }).finally(function () {
       try { if (tulis) tulis.releaseLock(); } catch (e) {}
       return batas(Promise.resolve().then(function () { return port.close(); }), 5000).catch(function () {}).then(function () { sibuk = false; });
     });
@@ -820,7 +840,8 @@ var Printer = (function () {
     'hal-cetak': function () { if (!strukUntuk) return buka('hal-beranda', 'ganti'); muatStruk(); },
     'hal-atur-qris': function () { gambarQris('pratinjau-qris'); },
     'hal-profil': function () { muatPengaturan('form-profil'); },
-    'hal-struk': function () { muatPengaturan('form-struk'); }
+    'hal-struk': function () { muatPengaturan('form-struk'); },
+    'hal-printer': function () { el('galat-printer').textContent = ''; siapkanTes(); lihatPrinter(); }
   };
 
   function masukSebagai(u) {
@@ -1402,7 +1423,7 @@ var Printer = (function () {
         baitStruk = Struk.escpos(pas); el('cetak-langsung').hidden = !Printer.bisa; el('cetak-rawbt').hidden = !ANDROID; el('cetak-browser').hidden = ANDROID;
         el('cetak-rawbt').classList.toggle('kedua', Printer.bisa); el('bagikan-struk').classList.toggle('kedua', ANDROID || Printer.bisa);
         // Chrome membuka RawBT, atau Play Store kalau RawBT belum terpasang.
-        if (ANDROID) el('cetak-rawbt').href = 'intent:base64,' + btoa(Array.prototype.map.call(baitStruk, function (n) { return String.fromCharCode(n); }).join('')) + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
+        if (ANDROID) el('cetak-rawbt').href = tautanRawbt(baitStruk);
         el('petunjuk-cetak').textContent = Printer.bisa ? 'Sambungkan printer di pengaturan Bluetooth HP dulu, lalu pilih di sini. Cukup sekali.' : ANDROID ? 'Butuh aplikasi RawBT yang sudah tersambung ke printer.' : bisa ? 'Pilih aplikasi printer di menu Bagikan' + (iphone ? ' iPhone.' : '.') + ' Bisa juga dikirim ke WhatsApp pelanggan.' : 'Buka dari HP untuk mengirim struk ke aplikasi printer.';
         // Safari butuh sesaat untuk membuka gambar. Tombol cetak menunggu, supaya kertasnya tidak keluar kosong.
         var tampil = function () { if (strukUntuk !== untuk) return; el('tunggu-struk').hidden = true; el('pratinjau-struk').hidden = el('aksi-cetak').hidden = false; var otomatis = langsungCetak; langsungCetak = false; if (otomatis) { if (Printer.bisa) { if (printerAda) cetakLangsung(); } else if (ANDROID) el('cetak-rawbt').click(); } };
@@ -1413,29 +1434,71 @@ var Printer = (function () {
       el('tunggu-struk').hidden = true; el('galat-cetak').textContent = e.pesan || 'Struk belum bisa dibuat. Coba buka lagi.';
     });
   }
+  function tautanRawbt(bait) { return 'intent:base64,' + btoa(Array.prototype.map.call(bait, function (n) { return String.fromCharCode(n); }).join('')) + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'; }
   var printerAda = null;
+  function gambarPrinter() {
+    var ada = !!printerAda, lencana = el('lencana-printer');
+    el('nama-printer').textContent = !Printer.bisa ? (ANDROID ? 'Cetak lewat RawBT' : 'Cetak lewat menu Bagikan') : 'Printer Bluetooth';
+    el('ket-printer').textContent = !Printer.bisa ? (ANDROID ? 'Buka dari ikon aplikasi di Chrome terbaru untuk cetak langsung' : 'HP ini tidak bisa menyambung langsung') : ada ? 'Struk dicetak langsung ke printer ini' : 'Sambungkan dulu untuk cetak langsung';
+    lencana.hidden = !Printer.bisa; lencana.textContent = ada ? 'Terpilih' : 'Belum ada'; lencana.className = 'lencana ' + (ada ? 'admin' : 'mati');
+    el('sambung-printer').hidden = !Printer.bisa; el('label-sambung').textContent = ada ? 'Ganti Printer' : 'Sambungkan Printer'; el('sambung-printer').classList.toggle('kedua', ada);
+    el('tes-printer').hidden = !ada; el('tes-rawbt').hidden = !ANDROID; el('tes-bagikan').hidden = ANDROID; el('langkah-printer').hidden = !Printer.bisa; el('langkah-iphone').hidden = Printer.bisa || ANDROID;
+  }
   function lihatPrinter() {
-    return Printer.tersimpan().catch(function () { return null; }).then(function (p) { printerAda = p; el('label-langsung').textContent = p ? 'Cetak Sekarang' : 'Sambungkan Printer'; el('ganti-printer').hidden = !p; el('petunjuk-cetak').hidden = !!p; });
+    return Printer.tersimpan().catch(function () { return null; }).then(function (p) { printerAda = p; el('label-langsung').textContent = p ? 'Cetak Sekarang' : 'Sambungkan Printer'; el('ganti-printer').hidden = !p; el('petunjuk-cetak').hidden = !!p; gambarPrinter(); });
+  }
+  /** Kode di ujung pesan membantu mencari penyebab dari foto layar. */
+  function sebabPrinter(e) {
+    if (e.tahap === 'sibuk') return { pesan: 'Printer sedang mencetak. Tunggu sebentar.' };
+    var kode = ' (Kode: ' + (e.tahap || 'pilih') + ', ' + (e.message === 'lama' ? 'terlalu lama' : e.name || 'Error') + ')';
+    if (!e.tahap) return { pesan: 'Daftar printer tidak bisa dibuka. Nyalakan Bluetooth dan izinkan Chrome memakai Perangkat di sekitar.' + kode };
+    if (e.tahap === 'kirim') return { pesan: 'Sambungan printer terputus saat mencetak. Cek kertas dan baterai, lalu coba lagi.' + kode };
+    return { pesan: 'Printer tidak menjawab. Pastikan printer menyala, dekat, dan tidak sedang dipakai HP lain, lalu coba lagi.' + kode };
   }
   function cetakLangsung(ganti) {
     var bait = baitStruk; if (!bait) return;
     kerjakan(el('cetak-langsung'), function () {
       return (printerAda && !ganti ? Promise.resolve(printerAda) : Printer.pilih()).then(function (p) { return Printer.cetak(p, bait); }).then(function () { kabar('Struk dikirim ke printer.'); }, function (e) {
         if (e.name === 'NotFoundError') return; // Pemilih printer ditutup tanpa memilih.
-        throw { pesan: 'Printer tidak menjawab. Pastikan printer menyala, dekat, dan tidak sedang dipakai HP lain, lalu coba lagi.' };
+        throw sebabPrinter(e);
       }).finally(lihatPrinter);
     }, el('galat-cetak'));
   }
   el('cetak-langsung').addEventListener('click', function () { cetakLangsung(); });
   el('ganti-printer').addEventListener('click', function () { cetakLangsung(true); });
-  function simpanGambar() {
-    var a = buat('a'), u = URL.createObjectURL(berkasStruk); a.href = u; a.download = berkasStruk.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+  function simpanGambar(berkas) {
+    var a = buat('a'), u = URL.createObjectURL(berkas); a.href = u; a.download = berkas.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
   }
-  el('bagikan-struk').addEventListener('click', function () {
-    if (!berkasStruk) return;
-    if (!navigator.canShare || !navigator.canShare({ files: [berkasStruk] })) return simpanGambar();
-    navigator.share({ files: [berkasStruk] }).catch(function (e) { if (e.name !== 'AbortError') { simpanGambar(); kabar('Menu Bagikan tidak bisa dibuka. Gambarnya disimpan ke HP.'); } });
+  function bagikan(berkas) {
+    if (!berkas) return;
+    if (!navigator.canShare || !navigator.canShare({ files: [berkas] })) return simpanGambar(berkas);
+    navigator.share({ files: [berkas] }).catch(function (e) { if (e.name !== 'AbortError') { simpanGambar(berkas); kabar('Menu Bagikan tidak bisa dibuka. Gambarnya disimpan ke HP.'); } });
+  }
+  el('bagikan-struk').addEventListener('click', function () { bagikan(berkasStruk); });
+
+  /* ---------- Pengaturan printer ---------- */
+  // Lembar tes dibuat di HP, tidak mengambil atau menyimpan data apa pun.
+  var baitTes = null, berkasTes = null;
+  function siapkanTes() {
+    baitTes = berkasTes = null; siapStruk = siapStruk || Struk.siapkan(LOGO);
+    ['tes-printer', 'tes-bagikan'].forEach(function (id) { el(id).disabled = true; }); el('tes-rawbt').removeAttribute('href');
+    siapStruk.then(function (logo) {
+      var k = Struk.gambar({ label: 'TEST PRINT', bisnis: { nama_bisnis: 'EMANG SEGER' }, info: [['Waktu', new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' })], ['Dicetak oleh', saya ? saya.nama : '']], item: [], bawah: [], bayar: [], kaki: ['Kalau tulisan ini jelas dan tidak terpotong, printer siap dipakai.'] }, logo, 1);
+      baitTes = Struk.escpos(k); el('tes-printer').disabled = false; if (ANDROID) el('tes-rawbt').href = tautanRawbt(baitTes);
+      k.toBlob(function (b) { berkasTes = new File([b], 'test-print.png', { type: 'image/png' }); el('tes-bagikan').disabled = false; }, 'image/png');
+    });
+  }
+  el('sambung-printer').addEventListener('click', function () {
+    kerjakan(el('sambung-printer'), function () {
+      return Printer.pilih().then(function (p) { return Printer.cetak(p); }).then(function () { kabar('Printer tersambung. Coba Test Print.'); }, function (e) {
+        throw e.name === 'NotFoundError' ? { pesan: 'Belum ada printer yang dipilih. Kalau daftarnya kosong, sandingkan printer di pengaturan Bluetooth HP dulu, lalu coba lagi.' } : sebabPrinter(e);
+      }).finally(lihatPrinter);
+    }, el('galat-printer'));
   });
+  el('tes-printer').addEventListener('click', function () {
+    kerjakan(el('tes-printer'), function () { return Printer.cetak(printerAda, baitTes).then(function () { kabar('Test print dikirim ke printer.'); }, function (e) { throw sebabPrinter(e); }); }, el('galat-printer'));
+  });
+  el('tes-bagikan').addEventListener('click', function () { bagikan(berkasTes); });
   el('cetak-browser').addEventListener('click', function () { window.print(); });
   el('struk-selesai').addEventListener('click', function () { bukaStruk({ transaksi_id: terakhir.transaksi_id }, 'hal-selesai'); });
   el('struk-trx').addEventListener('click', function () { bukaStruk({ transaksi_id: trx.transaksi_id }, 'hal-trx'); });

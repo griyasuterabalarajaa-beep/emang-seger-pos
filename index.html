@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-cy2XY2AboUdrORnbkmC42ExlLIFMWBSBrZkoDlrzesw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AoXAoQz8z6SjPakJWGzcde4sg8zGW1dbiYu+Urv1/78=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-QidZSOJWQN1fFSWeahMpVpDgdqyxyHB+X4CGPL6K+IU=' 'sha256-ZvJ+jaAQRSKnz03boInxbfdwr/Ket+Bz4F7wJ2LkVUc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009C9A">
@@ -318,7 +318,7 @@
       <button type="button" class="kartu-aksi" data-buka="hal-transaksi"><svg class="ikon"><use href="#i-struk"/></svg>Transaksi</button>
       <button type="button" class="kartu-aksi" data-buka="hal-laporan" data-admin><svg class="ikon tebal"><use href="#i-grafik"/></svg>Laporan</button>
     </div>
-    <button type="button" class="kartu baris-menu kuning" data-buka="hal-tutup" style="margin-top:16px"><svg class="ikon"><use href="#i-gembok"/></svg><span><b>Tutup Kasir</b><small>Hitung uang di laci</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button>
+    <button type="button" class="kartu baris-menu kuning" data-buka="hal-tutup" style="margin-top:16px"><svg class="ikon"><use href="#i-gembok"/></svg><span><b>Tutup Kasir</b><small>Laporan penjualan</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button>
     <h2 class="judul-bagian" id="judul-ringkasan"></h2>
     <div class="angka-angka" id="ringkasan" aria-live="polite"></div>
   </div></section>
@@ -330,10 +330,6 @@
     <p class="catatan" id="ingat-bill" style="margin-top:14px" hidden></p>
     <form id="form-tutup" style="margin-top:18px">
       <p class="galat" role="alert"></p>
-      <label class="isian"><span>Modal Awal (Opsional)</span><span class="kotak uang"><b>Rp</b><input name="modal" data-rupiah inputmode="numeric" autocomplete="off"></span><span class="petunjuk">Uang kembalian yang sudah ada di laci sebelum jualan.</span></label>
-      <label class="isian"><span>Uang Tunai di Laci Sekarang</span><span class="kotak uang"><b>Rp</b><input name="fisik" data-rupiah inputmode="numeric" autocomplete="off" required></span></label>
-      <div class="kembalian" id="kotak-selisih" aria-live="polite"><span id="label-selisih">Selisih</span><strong id="selisih"></strong></div>
-      <label class="isian"><span>Catatan (Opsional)</span><span class="kotak"><input name="catatan" maxlength="100" autocomplete="off"></span></label>
       <button class="tombol"><svg class="ikon"><use href="#i-gembok"/></svg>Tutup Kasir</button>
     </form></div></section>
 
@@ -452,7 +448,7 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.12 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 0.13 (uji)</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -521,7 +517,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 0.12 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 0.13 (uji)<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -879,7 +875,7 @@ var Printer = (function () {
     'hal-tutup': muatTutup,
     'hal-tertutup': function () {
       if (!tertutup) return buka('hal-beranda', 'ganti');
-      isiUlang('rinci-tertutup', rinciPeriode(tertutup).concat([['Modal awal', rp(tertutup.modal_awal)], ['Uang seharusnya', rp(tertutup.uang_seharusnya)], ['Uang di laci', rp(tertutup.uang_fisik)], ['Selisih', teksSelisih(tertutup.selisih)]].map(barisDl)));
+      isiUlang('rinci-tertutup', rinciPeriode(tertutup).concat([barisDl(['Ditutup', waktuTampil(tertutup.waktu)])]));
     },
     'hal-cetak': function () { if (!strukUntuk) return buka('hal-beranda', 'ganti'); muatStruk(); },
     'hal-atur-qris': function () { gambarQris('pratinjau-qris'); },
@@ -1031,7 +1027,7 @@ var Printer = (function () {
     }) : [buat('li', 'kartu kosong', 'Belum ada penjualan di periode ini.')]);
     isiUlang('daftar-tutup', d.tutupKasir.length ? d.tutupKasir.map(function (t) {
       var li = buat('li', 'kartu orang trx'), k = buat('div'), n = buat('div'); k.appendChild(buat('b', '', t.kasir_nama)); k.appendChild(buat('small', '', waktuTampil(t.waktu)));
-      k.appendChild(buat('small', '', 'Uang di laci ' + rp(t.uang_fisik) + (t.catatan ? '. ' + t.catatan : ''))); n.appendChild(buat('span', 'lencana ' + (t.selisih ? t.selisih < 0 ? 'batal' : 'berjalan' : 'lunas'), teksSelisih(t.selisih))); li.appendChild(k); li.appendChild(n); return li;
+      k.appendChild(buat('small', '', 'Cash ' + rp(t.cash) + ', QRIS ' + rp(t.qris))); n.appendChild(buat('b', '', rp(t.omzet))); n.appendChild(buat('small', '', t.jumlah + ' transaksi')); li.appendChild(k); li.appendChild(n); return li;
     }) : [buat('li', 'kartu kosong', 'Belum ada tutup kasir di periode ini.')]);
     el('semua-terlaris').hidden = d.terlaris.length <= 5; el('semua-terlaris').textContent = semuaProduk ? 'Tampilkan 5 teratas' : 'Lihat semua (' + d.terlaris.length + ')';
   }
@@ -1213,7 +1209,7 @@ var Printer = (function () {
     p.request_id = idAcak(); p.user_id = saya.user_id; if (p.nilai === undefined) p.nilai = tagihan().total;
     return kirim(p);
   }
-  var JENIS = { buatTransaksi: 'Pembayaran', bayarOpenBill: 'Pelunasan Open Bill', buatOpenBill: 'Open Bill', tambahOpenBill: 'Pesanan tambahan', tutupKasir: 'Tutup kasir, uang di laci' };
+  var JENIS = { buatTransaksi: 'Pembayaran', bayarOpenBill: 'Pelunasan Open Bill', buatOpenBill: 'Open Bill', tambahOpenBill: 'Pesanan tambahan', tutupKasir: 'Tutup kasir, omzet' };
   var BERHASIL = {
     buatTransaksi: function (t) { pesanan = {}; selesai(t); },
     bayarOpenBill: function (t) { bayarBill = null; bill = null; selesai(t); },
@@ -1402,27 +1398,19 @@ var Printer = (function () {
   /* ---------- Tutup kasir ---------- */
   var dataTutup = null, tertutup = null;
   function barisDl(b) { return baris(b[0], b[1], true); }
-  function teksSelisih(n) { return !n ? 'Pas' : (n < 0 ? 'Kurang ' : 'Lebih ') + rp(Math.abs(n)); }
   function rinciPeriode(d) { return [['Ditutup oleh', d.kasir_nama || saya.nama], ['Sejak', d.dari ? waktuTampil(d.dari) : '-'], ['Transaksi', String(d.jumlah)], ['QRIS', rp(d.qris)], ['Cash', rp(d.cash)], ['Total Omzet', rp(d.omzet)]].map(barisDl); }
   function muatTutup() {
     var u = saya, f = el('form-tutup'); dataTutup = null; f.hidden = true; el('galat-tutup').textContent = ''; el('ingat-bill').hidden = true;
     isiUlang('rinci-tutup', [buat('div', '', 'Menghitung penjualan...')]);
     return panggil('lihatTutupKasir').then(function (d) {
       if (saya !== u) return;
-      dataTutup = d; isiUlang('rinci-tutup', rinciPeriode(d)); f.hidden = !d.jumlah; hitungSelisih();
+      dataTutup = d; isiUlang('rinci-tutup', rinciPeriode(d)); f.hidden = !d.jumlah;
       if (!d.jumlah) el('galat-tutup').textContent = 'Belum ada penjualan sejak tutup kasir terakhir.';
       el('ingat-bill').hidden = !d.tagihan; el('ingat-bill').textContent = 'Masih ada ' + d.tagihan + ' Open Bill belum dibayar. Nanti dihitung saat sudah dibayar.';
     }).catch(function (e) { if (sesiHabis(e) || saya !== u) return; isiUlang('rinci-tutup', [buat('div', '', '-')]); el('galat-tutup').textContent = e.pesan; });
   }
-  function hitungSelisih() {
-    var f = el('form-tutup'), isi = f.fisik.value, n = dataTutup ? angka(isi) - angka(f.modal.value) - dataTutup.cash : 0;
-    el('kotak-selisih').classList.toggle('kurang', !!isi && n < 0); el('selisih').textContent = isi ? teksSelisih(n) : '';
-  }
-  // Didengar di form supaya berjalan setelah format titik ribuan di kolomnya.
-  el('form-tutup').addEventListener('input', hitungSelisih);
-  saatKirim('form-tutup', function (d) {
-    var fisik = angka(d.fisik);
-    return kirimBaru({ aksi: 'tutupKasir', terakhir: dataTutup.terakhir, omzet: dataTutup.omzet, modal_awal: angka(d.modal), uang_fisik: fisik, catatan: d.catatan, nilai: fisik }).catch(function (e) {
+  saatKirim('form-tutup', function () {
+    return kirimBaru({ aksi: 'tutupKasir', terakhir: dataTutup.terakhir, omzet: dataTutup.omzet, nilai: dataTutup.omzet }).catch(function (e) {
       if (e.kode === 'BERUBAH') return muatTutup().then(function () { throw e; });
       throw e;
     });

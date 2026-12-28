@@ -1,5 +1,5 @@
 // Menyimpan tampilan supaya aplikasi cepat terbuka. Versi terbaru selalu diutamakan. Data transaksi tidak pernah disimpan di sini.
-const RUANG = 'uji', SIMPANAN = 'emangseger-' + RUANG + '-77d7a9d84fd4', BERKAS = ['./', 'manifest.webmanifest', 'ikon-192.png'];
+const RUANG = 'uji', SIMPANAN = 'emangseger-' + RUANG + '-9774e5d94ac6', BERKAS = ['./', 'manifest.webmanifest', 'ikon-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SIMPANAN).then(c => c.addAll(BERKAS))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(k => Promise.all(k.filter(n => n.startsWith('emangseger-') && n !== SIMPANAN && n.startsWith('emangseger-uji-') === (RUANG === 'uji')).map(n => caches.delete(n)))).then(() => self.clients.claim())));

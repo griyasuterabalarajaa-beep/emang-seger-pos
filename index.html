@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BdoyuBcU28P6BdBnInK+Of0WzmiwoWhx3tE4ZIHp6Lg=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-j6gs6vYcbBkBI6p1+s02mez8h1WEyhElRO3/dOMtCuk=' 'sha256-a5RuFirb51HpoIAjt2x4t0MzeDSHuBfE9bd1jpngKys=' 'sha256-cEup0WweUUSUgIFITjT4Wa+OOQ6WeoNSKCtVAfT7GBU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BdoyuBcU28P6BdBnInK+Of0WzmiwoWhx3tE4ZIHp6Lg=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-j6gs6vYcbBkBI6p1+s02mez8h1WEyhElRO3/dOMtCuk=' 'sha256-2xF8J9tTLFjom7IsVJdT4UTNjFU63axDneZyw+L1QgU=' 'sha256-8qzAmcFOo16Tsmn18Re1d4UVo8uPfWCBFEWxEDrT6Pc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009C9A">
@@ -448,7 +448,7 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 1.1</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 1.2</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -517,7 +517,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 1.1<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 1.2<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -608,7 +608,7 @@ var Struk = (function () {
   'use strict';
   var LEBAR = 384, TEPI = 6, HURUF = 'Mada, "Segoe UI", Roboto, sans-serif';
 
-  /** s: { label, bisnis, info: [[kiri, kanan]], item, bawah: [[kiri, kanan]], total, bayar: [[kiri, kanan]], kaki: [teks] } */
+  /** s: { label (boleh kosong), bisnis, info: [[kiri, kanan]], item, bawah: [[kiri, kanan]], total, bayar: [[kiri, kanan]], kaki: [teks] } */
   function gambar(s, logo, skala) {
     var ukur = document.createElement('canvas').getContext('2d'), perintah = [], y = 10;
     function huruf(besar, tebal) { return (tebal || 500) + ' ' + besar + 'px ' + HURUF; }
@@ -659,9 +659,11 @@ var Struk = (function () {
     if (s.bayar.length) { garis(); s.bayar.forEach(function (b) { duaKolom(b[0], b[1], 22); }); }
     }
     y += 14;
-    var kotak = y, tinggiLabel = 46; y += tinggiLabel + 6;
-    ukur.font = huruf(27, 900); var lebarLabel = ukur.measureText(s.label).width + 44;
-    perintah.push(function (c) { c.setLineDash([]); c.lineWidth = 3; c.strokeRect((LEBAR - lebarLabel) / 2, kotak, lebarLabel, tinggiLabel); c.font = huruf(27, 900); c.textAlign = 'center'; c.fillText(s.label, LEBAR / 2, kotak + 33); });
+    if (s.label) {
+      var kotak = y, tinggiLabel = 46; y += tinggiLabel + 6;
+      ukur.font = huruf(27, 900); var lebarLabel = ukur.measureText(s.label).width + 44;
+      perintah.push(function (c) { c.setLineDash([]); c.lineWidth = 3; c.strokeRect((LEBAR - lebarLabel) / 2, kotak, lebarLabel, tinggiLabel); c.font = huruf(27, 900); c.textAlign = 'center'; c.fillText(s.label, LEBAR / 2, kotak + 33); });
+    }
     s.kaki.forEach(function (t) { if (t) tengah(t, 21, 600); });
     y += 22;
 
@@ -737,7 +739,8 @@ var Struk = (function () {
       garis(); pasangan(s.bawah); mode(24); pasangan([['TOTAL', 'Rp ' + angka(s.total)]]); mode(0);
       if (s.bayar.length) { garis(); pasangan(s.bayar); }
     }
-    bait.push(10); mode(56); tengah('[ ' + s.label + ' ]', KOLOM / 2); mode(0); bait.push(10);
+    bait.push(10);
+    if (s.label) { mode(56); tengah('[ ' + s.label + ' ]', KOLOM / 2); mode(0); bait.push(10); }
     s.kaki.forEach(function (t) { if (t) tengah(t); });
     bait.push(27, 100, 4);
     return new Uint8Array(bait);
@@ -1489,7 +1492,7 @@ var Printer = (function () {
     if (!t) return { label: 'CONTOH', bisnis: d.bisnis, info: [['No', 'ES-000000-0000'], ['Kasir', saya.nama]], item: [{ nama: 'Contoh Menu', qty: 2, harga: 10000, subtotal: 20000 }], bawah: [['Subtotal', uang(20000)]], total: 20000,
       bayar: [['Metode', 'Tunai'], ['Uang diterima', uang(50000)], ['Kembalian', uang(30000)]], kaki: [d.bisnis.footer_struk] };
     return {
-      label: 'LUNAS', bisnis: d.bisnis, item: t.item, total: t.total, bawah: [['Subtotal', uang(t.item.reduce(function (n, i) { return n + i.subtotal; }, 0))]],
+      bisnis: d.bisnis, item: t.item, total: t.total, bawah: [['Subtotal', uang(t.item.reduce(function (n, i) { return n + i.subtotal; }, 0))]],
       info: [['No', t.nomor], ['Tanggal', waktuTampil(t.waktu)], ['Kasir', t.kasir_nama]].concat(t.openBill ? [['Open Bill', t.openBill]] : []),
       bayar: [['Metode', namaMetode(t.metode)]].concat(t.metode === 'CASH' ? [['Uang diterima', uang(t.uang_diterima)], ['Kembalian', uang(t.kembalian)]] : []), kaki: [d.bisnis.footer_struk]
     };
@@ -1501,7 +1504,7 @@ var Printer = (function () {
       if (strukUntuk !== untuk) return;
       var isi = isiStruk(r[0]), tajam = Struk.gambar(isi, r[1], 3), pas = Struk.gambar(isi, r[1], 1), src = tajam.toDataURL('image/png');
       el('pratinjau-struk').src = el('lembar-cetak').src = src;
-      el('pratinjau-struk').alt = isi.label + ', total Rp ' + Number(isi.total).toLocaleString('id-ID') + ', ' + isi.item.map(function (i) { return i.qty + ' ' + i.nama; }).join(', ');
+      el('pratinjau-struk').alt = (isi.label || 'Struk') + ', total Rp ' + Number(isi.total).toLocaleString('id-ID') + ', ' + isi.item.map(function (i) { return i.qty + ' ' + i.nama; }).join(', ');
       el('ukuran-kertas').textContent = '@page { size: 58mm ' + Math.ceil(pas.height / 8 + 4) + 'mm; margin: 2mm 0; }';
       pas.toBlob(function (b) {
         if (strukUntuk !== untuk) return;

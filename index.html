@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BdoyuBcU28P6BdBnInK+Of0WzmiwoWhx3tE4ZIHp6Lg=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-j6gs6vYcbBkBI6p1+s02mez8h1WEyhElRO3/dOMtCuk=' 'sha256-rZAHHq+ng5azxyX3OyPBjW5W/wn/02Se/JRkkaczNv8=' 'sha256-w/BGoQR9ZTeqLsMrQrBnQdWN0X26Vm08YC3EMZgVRhQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BdoyuBcU28P6BdBnInK+Of0WzmiwoWhx3tE4ZIHp6Lg=' 'sha256-d2mSri9TQZxLYhOL8mYkj0aBGQ3CdhCoqaV/GxJVkCU=' 'sha256-j6gs6vYcbBkBI6p1+s02mez8h1WEyhElRO3/dOMtCuk=' 'sha256-rZAHHq+ng5azxyX3OyPBjW5W/wn/02Se/JRkkaczNv8=' 'sha256-ay9/Zj5rP5l2ooLp+WDvC5iXv4uhQAJj91w/rVhBetc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Emang Seger POS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060909">
@@ -450,7 +450,7 @@
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-atur-qris"><svg class="ikon"><use href="#i-qris"/></svg><span><b>Gambar QRIS</b><small>Untuk pembayaran QRIS</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li data-admin><button type="button" class="kartu baris-menu" data-buka="hal-pengguna"><svg class="ikon"><use href="#i-orang2"/></svg><span><b>Manajemen User</b><small>Admin &amp; Kasir</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
       <li><button type="button" class="kartu baris-menu" data-buka="hal-akun"><svg class="ikon"><use href="#i-orang"/></svg><span><b>Akun Saya</b><small>Ganti password, keluar</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
-      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 1.4</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
+      <li><button type="button" class="kartu baris-menu" data-buka="hal-tentang"><svg class="ikon"><use href="#i-info"/></svg><span><b>Tentang Aplikasi</b><small>Versi 1.5</small></span><svg class="ikon"><use href="#i-kanan"/></svg></button></li>
     </ul></div></section>
 
   <section class="halaman" id="hal-profil" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Profil Usaha</h1></div>
@@ -519,7 +519,7 @@
 
   <section class="halaman" id="hal-tentang" data-induk="hal-lainnya" hidden><div class="isi"><div class="kepala"><h1>Tentang Aplikasi</h1></div>
     <div class="merek"><img class="logo" alt="Emang Seger"><span class="pos">POS</span></div>
-    <p style="text-align:center;margin-top:18px">Versi 1.4<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
+    <p style="text-align:center;margin-top:18px">Versi 1.5<br><span class="redup">Aplikasi kasir Emang Seger</span></p></div></section>
 </main>
 
 <nav id="nav" aria-label="Menu utama" hidden><div>
@@ -847,18 +847,33 @@ var Printer = (function () {
   function simpan(t) { token = t; try { t ? laciSesi().setItem(KUNCI, t) : laciSesi().removeItem(KUNCI); } catch (e) {} }
   try { token = laciSesi().getItem(KUNCI); } catch (e) {}
 
+  /* ---------- Simpanan di HP ---------- */
+  // Hanya menu, foto, QRIS, data usaha, dan nama akun, supaya layar langsung terisi. Data penjualan tidak pernah disimpan. Dihapus saat Keluar.
+  var LACI = 'emangseger_data' + RUANG, bisnis = null, sidikFoto = {}, sidikQris = null, qrisSah = false, jedaSimpan;
+  function simpanData() {
+    if (!window.EMANG_PWA) return;
+    clearTimeout(jedaSimpan); jedaSimpan = setTimeout(function () {
+      if (!token || !saya) return;
+      try { localStorage.setItem(LACI, JSON.stringify({ saya: saya, menu: menu, foto: foto, sidikFoto: sidikFoto, qris: qris, sidikQris: sidikQris, bisnis: bisnis })); } catch (e) { hapusData(); }
+    }, 200);
+  }
+  function hapusData() { clearTimeout(jedaSimpan); try { localStorage.removeItem(LACI); } catch (e) {} }
+  function bacaData() {
+    try { var d = window.EMANG_PWA && JSON.parse(localStorage.getItem(LACI)); return d && d.saya && d.saya.user_id ? d : null; } catch (e) { return null; }
+  }
+
   /* ---------- Server ---------- */
   function panggil(aksi, data) {
     return new Promise(function (ya, tidak) {
       google.script.run
-        .withSuccessHandler(function (r) { r && r.ok ? ya(r.data) : tidak(r || { pesan: 'Server tidak menjawab.' }); })
+        .withSuccessHandler(function (r) { if (r && r.ok && !/^(lihat|detail|foto|data|awal|saya|status|ringkasan)/.test(aksi)) perubahan++; r && r.ok ? ya(r.data) : tidak(r || { pesan: 'Server tidak menjawab.' }); })
         .withFailureHandler(function () { tidak({ kode: 'KONEKSI', pesan: 'Koneksi terputus. Cek internet lalu coba lagi.' }); })
         .api(aksi, Object.assign({ token: token }, data));
     });
   }
   function kabar(t) { clearTimeout(jeda); el('kabar').textContent = t; jeda = setTimeout(function () { el('kabar').textContent = ''; }, 3500); }
   function keLogin(t) {
-    simpan(null); saya = null; pengguna = []; menu = null; foto = {}; qris = null; pesanan = {}; terakhir = null; mode = null; bayarBill = null; bill = null; trx = null; dataTrx = null; tanggal = ''; tabTrx = 'SEMUA'; ringkas = null; laporan = null; el('jenis-laporan').value = 'HARI_INI'; kosongkanStruk(); strukUntuk = null; strukAwal = null; langsungCetak = false; dataTutup = null; tertutup = null;
+    simpan(null); hapusData(); bisnis = null; sidikFoto = {}; sidikQris = null; qrisSah = false; terakhirAwal = 0; saya = null; pengguna = []; menu = null; foto = {}; qris = null; pesanan = {}; terakhir = null; mode = null; bayarBill = null; bill = null; trx = null; dataTrx = null; tanggal = ''; tabTrx = 'SEMUA'; ringkas = null; laporan = null; el('jenis-laporan').value = 'HARI_INI'; kosongkanStruk(); strukUntuk = null; strukAwal = null; langsungCetak = false; dataTutup = null; tertutup = null;
     semua('dialog[open]', function (d) { d.close(); });
     semua('form', function (f) { f.reset(); f.querySelector('.galat').textContent = ''; });
     buka('hal-masuk', 'ganti'); if (t) kabar(t);
@@ -918,7 +933,7 @@ var Printer = (function () {
         new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
       muatRingkasan();
     },
-    'hal-laporan': function () { siapkanLaporan(); muatLaporan(); if (!menu) muatMenu().then(gambarLaporan); },
+    'hal-laporan': function () { siapkanLaporan(); if (laporan) gambarLaporan(); muatLaporan(); if (!menu) muatMenu().then(gambarLaporan); },
     'hal-akun': function () { el('kartu-saya').replaceChildren.apply(el('kartu-saya'), isiOrang(saya)); },
     'hal-pengguna': muatPengguna,
     'hal-kasir': function () { bayarBill = null; gambarKasir(); muatMenu(); },
@@ -941,10 +956,30 @@ var Printer = (function () {
     'hal-printer': function () { el('galat-printer').textContent = ''; siapkanTes(); lihatPrinter(); }
   };
 
-  function masukSebagai(u) {
-    saya = u;
-    semua('[data-admin]', function (x) { x.hidden = u.role !== 'ADMIN'; });
-    buka('hal-beranda', 'ganti');
+  function pasangAkun(u) { saya = u; semua('[data-admin]', function (x) { x.hidden = u.role !== 'ADMIN'; }); }
+  function masukSebagai(u) { pasangAkun(u); terakhirAwal = 0; buka('hal-beranda', 'ganti'); }
+
+  /* ---------- Data awal ---------- */
+  // Diambil sekali saat aplikasi dibuka, lalu disegarkan kalau sudah lama, supaya halaman lain tidak perlu menunggu server.
+  var AWAL_BASI_MS = 300000, terakhirAwal = 0, perubahan = 0;
+  function muatAwal() {
+    var u = saya, ke = perubahan; terakhirAwal = Date.now();
+    return panggil('awal').then(function (d) {
+      if (saya !== u) return;
+      if (d.saya.role !== u.role || d.saya.nama !== u.nama) { pasangAkun(d.saya); if (halaman === 'hal-beranda') buka('hal-beranda', 'ganti'); }
+      bisnis = d.bisnis;
+      if (d.sidikQris === sidikQris && qris !== null) qrisSah = true; else { qris = null; qrisSah = false; sidikQris = d.sidikQris; ambilQris().catch(function () {}); }
+      // Yang diambil sebelum ada perubahan baru tidak boleh menimpa data yang lebih baru.
+      if (ke === perubahan) {
+        ringkas = d.ringkasan; if (!tanggal) { dataTrx = d.riwayat; if (halaman === 'hal-transaksi') gambarRiwayat(); }
+        if (halaman === 'hal-beranda') gambarRingkasan();
+      }
+      if (!menu || ke === perubahan) terimaMenu(d.menu).catch(function () {});
+      simpanData();
+      if (d.saya.role === 'ADMIN' && !laporan && !mintaLaporan) {
+        panggil('lihatLaporan', { jenis: 'HARI_INI' }).then(function (l) { if (saya && saya.user_id === u.user_id && !laporan && !mintaLaporan && ke === perubahan) { laporan = l; laporan.jenis = 'HARI_INI'; } }).catch(function () {});
+      }
+    }).catch(function (e) { terakhirAwal = 0; if (saya !== u || sesiHabis(e)) return; kabar(e.pesan || 'Terjadi gangguan.'); });
   }
 
   /* ---------- User ---------- */
@@ -1018,7 +1053,7 @@ var Printer = (function () {
     }).catch(function (e) { if (!sesiHabis(e)) g.textContent = e.pesan; });
   }
   ['form-profil', 'form-struk'].forEach(function (id) {
-    saatKirim(id, function (d) { return panggil('simpanPengaturan', d).then(function () { kabar('Pengaturan disimpan.'); }); });
+    saatKirim(id, function (d) { return panggil('simpanPengaturan', d).then(function (b) { bisnis = b; simpanData(); kabar('Pengaturan disimpan.'); }); });
   });
 
   /* ---------- Beranda dan Laporan ---------- */
@@ -1044,6 +1079,7 @@ var Printer = (function () {
   }
   function muatRingkasan() {
     var u = saya; gambarRingkasan();
+    if (Date.now() - terakhirAwal > AWAL_BASI_MS) return muatAwal();
     panggil('ringkasan').then(function (d) { if (saya === u) { ringkas = d; gambarRingkasan(); } }).catch(function (e) { if (!sesiHabis(e)) kabar(e.pesan); });
   }
 
@@ -1132,14 +1168,17 @@ var Printer = (function () {
     var k = menu.kategori.filter(aktif).map(function (x) { return x.kategori_id; });
     return menu.produk.filter(function (p) { return aktif(p) && k.indexOf(p.kategori_id) >= 0; });
   }
+  function terimaMenu(d) {
+    menu = d;
+    var ada = dijual().map(function (p) { return p.produk_id; });
+    Object.keys(pesanan).forEach(function (id) { if (ada.indexOf(id) < 0) delete pesanan[id]; });
+    gambarMenu();
+    simpanData();
+    if (!d.produk.some(function (p) { return p.adaFoto && (!foto[p.produk_id] || sidikFoto[p.produk_id] !== p.sidikFoto); })) return Promise.resolve();
+    return panggil('fotoMenu').then(function (f) { foto = f; sidikFoto = {}; d.produk.forEach(function (p) { sidikFoto[p.produk_id] = p.sidikFoto; }); gambarMenu(); simpanData(); });
+  }
   function muatMenu() {
-    return panggil('lihatMenu', { semua: true }).then(function (d) {
-      menu = d;
-      var ada = dijual().map(function (p) { return p.produk_id; });
-      Object.keys(pesanan).forEach(function (id) { if (ada.indexOf(id) < 0) delete pesanan[id]; });
-      gambarMenu();
-      if (d.produk.some(function (p) { return p.adaFoto && !foto[p.produk_id]; })) return panggil('fotoMenu').then(function (f) { foto = f; gambarMenu(); });
-    }).catch(function (e) {
+    return panggil('lihatMenu', { semua: true }).then(terimaMenu).catch(function (e) {
       if (sesiHabis(e)) return;
       if (!menu) ['petak-menu', 'daftar-produk', 'daftar-kategori'].forEach(function (id) { isiUlang(id, [buat('li', 'kartu kosong', e.pesan)]); });
       kabar(e.pesan);
@@ -1236,15 +1275,17 @@ var Printer = (function () {
     el('kembalian').textContent = isi ? rp(Math.abs(sisa)) : '-';
     el('kotak-kembalian').classList.toggle('kurang', kurang);
   }
+  function ambilQris() { var u = saya; return panggil('lihatQris').then(function (g) { if (saya && u && saya.user_id === u.user_id) { qris = g; qrisSah = true; simpanData(); } return g; }); }
   /** Mengembalikan janji berisi true kalau gambar QRIS ada. */
   function gambarQris(id) {
     function pasang(src, pesan) {
       if (src) { var i = buat('img'); i.src = src; i.alt = 'QRIS usaha'; isiUlang(id, [i]); } else isiUlang(id, [buat('p', '', pesan)]);
       return !!src;
     }
-    if (qris) return Promise.resolve(pasang(qris));
+    // Gambar simpanan hanya dipakai setelah server memastikan gambarnya masih sama, supaya uang tidak masuk ke QRIS lama.
+    if (qris && qrisSah) return Promise.resolve(pasang(qris));
     pasang('', 'Memuat...');
-    return panggil('lihatQris').then(function (g) { qris = g; return pasang(g, 'Gambar QRIS belum dipasang. Admin bisa memasangnya di Lainnya, Gambar QRIS.'); })
+    return ambilQris().then(function (g) { return pasang(g, 'Gambar QRIS belum dipasang. Admin bisa memasangnya di Lainnya, Gambar QRIS.'); })
       .catch(function (e) { if (!sesiHabis(e)) pasang('', e.pesan); return false; });
   }
   // Disimpan di HP, bukan per tab, supaya pesanan yang belum pasti tidak hilang walau aplikasinya ditutup sistem.
@@ -1479,7 +1520,12 @@ var Printer = (function () {
   var baitStruk = null, strukUntuk = null, berkasStruk = null, siapStruk = null, langsungCetak = false, strukAwal = null, ANDROID = /Android/.test(navigator.userAgent);
   function ambilStruk(untuk) { siapStruk = siapStruk || Struk.siapkan(LOGO_STRUK); return Promise.all([panggil('dataStruk', untuk), siapStruk]); }
   /** Data struk diambil begitu pembayaran selesai, supaya di Android bisa dicetak dengan sekali tekan. */
-  function siapkanStrukAwal() { if ((ANDROID || Printer.bisa) && (!strukAwal || strukAwal.id !== terakhir.transaksi_id)) { strukAwal = { id: terakhir.transaksi_id, isi: ambilStruk({ transaksi_id: terakhir.transaksi_id }) }; strukAwal.isi.catch(function () { strukAwal = null; }); } }
+  function siapkanStrukAwal() {
+    if (strukAwal && strukAwal.id === terakhir.transaksi_id) return;
+    // Jawaban pembayaran sudah berisi pesanannya, jadi struk tidak perlu diminta lagi ke server.
+    if (terakhir.item && bisnis) { siapStruk = siapStruk || Struk.siapkan(LOGO_STRUK); strukAwal = { id: terakhir.transaksi_id, isi: Promise.all([{ bisnis: bisnis, transaksi: terakhir }, siapStruk]) }; }
+    else if (ANDROID || Printer.bisa) { strukAwal = { id: terakhir.transaksi_id, isi: ambilStruk({ transaksi_id: terakhir.transaksi_id }) }; strukAwal.isi.catch(function () { strukAwal = null; }); }
+  }
   function bukaStruk(untuk, asal) { strukUntuk = untuk; langsungCetak = !!untuk.transaksi_id; el('hal-cetak').querySelector('.kembali').setAttribute('data-buka', asal); buka('hal-cetak'); }
   function kosongkanStruk() {
     berkasStruk = baitStruk = null; el('pratinjau-struk').hidden = true; el('aksi-cetak').hidden = true; el('tunggu-struk').hidden = false; el('galat-cetak').textContent = '';
@@ -1644,6 +1690,7 @@ var Printer = (function () {
     if (f !== undefined) kirim.foto = f;
     return panggil('simpanProduk', kirim).then(function (p) {
       if (f) foto[p.produk_id] = f; else if (f === '') delete foto[p.produk_id];
+      if (f !== undefined) sidikFoto[p.produk_id] = p.sidikFoto;
       el('lembar-produk').close(); kabar(p.nama + ' disimpan.'); return muatMenu();
     });
   });
@@ -1685,7 +1732,7 @@ var Printer = (function () {
   saatPilih('berkas-qris', 720, false, function (g) { qrisBaru = g; var i = buat('img'); i.src = g; i.alt = 'Pratinjau QRIS'; isiUlang('pratinjau-qris', [i]); });
   saatKirim('form-qris-atur', function () {
     if (!qrisBaru) return Promise.reject({ pesan: 'Pilih gambar QRIS dulu.' });
-    return panggil('simpanQris', { gambar: qrisBaru }).then(function () { qris = qrisBaru; qrisBaru = null; kabar('Gambar QRIS disimpan. Coba scan dulu dari HP lain.'); });
+    return panggil('simpanQris', { gambar: qrisBaru }).then(function () { qris = qrisBaru; qrisBaru = null; qrisSah = true; sidikQris = null; simpanData(); kabar('Gambar QRIS disimpan. Coba scan dulu dari HP lain.'); });
   });
 
   /* ---------- Login dan akun ---------- */
@@ -1719,14 +1766,17 @@ var Printer = (function () {
   });
 
   function mulai() {
-    buka('hal-tunggu', 'ganti');
-    panggil('status').then(function (s) {
+    // Sudah pernah masuk di HP ini: tampilkan dulu dari simpanan, server memeriksa sesinya di belakang.
+    var d = token && bacaData();
+    if (d) { menu = d.menu; foto = d.foto || {}; sidikFoto = d.sidikFoto || {}; qris = d.qris; sidikQris = d.sidikQris; bisnis = d.bisnis; return masukSebagai(d.saya); }
+    buka(token ? 'hal-tunggu' : 'hal-masuk', 'ganti');
+    (token ? panggil('saya').then(masukSebagai) : panggil('status').then(function (s) {
+      if (saya || halaman !== 'hal-masuk') return;
       if (!s.siap) throw { pesan: 'Aplikasi belum disiapkan. Jalankan setupAwal dari Apps Script, lalu coba lagi.' };
-      if (s.perluAdmin) return buka('hal-admin', 'ganti');
-      if (!token) return buka('hal-masuk', 'ganti');
-      return panggil('saya').then(masukSebagai);
-    }).catch(function (e) {
-      if (sesiHabis(e)) return;
+      if (s.perluAdmin) buka('hal-admin', 'ganti');
+    })).catch(function (e) {
+      if (sesiHabis(e) || saya) return;
+      if (!token && e.kode === 'KONEKSI') return kabar(e.pesan);
       el('sebab-gagal').textContent = e.pesan || 'Terjadi gangguan.'; buka('hal-gagal', 'ganti');
     });
   }
